@@ -82,9 +82,48 @@ function createPopupContent(vehicle: Vehicle, front: Front): string {
         <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:10px;align-items:center;"><span style="color:#94a3b8;">Capacidade</span><span style="font-weight:600;color:#f8fafc;">${vehicle.capacity > 0 ? `${vehicle.capacity} ton` : "N/A"}</span></div>
         <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:10px;align-items:center;"><span style="color:#94a3b8;">Velocidade</span><span style="font-weight:600;color:#f8fafc;">${vehicle.speed} km/h</span></div>
         <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:12px;align-items:center;"><span style="color:#94a3b8;">Atualizacao</span><span style="font-weight:600;color:#f8fafc;">${vehicle.lastUpdate}</span></div>
-        <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px;">
+        <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px;position:relative;">
           <div style="width:12px;height:12px;border-radius:4px;background:${front.areaColor};box-shadow:0 0 0 3px rgba(255,255,255,0.04);"></div>
           <span style="font-weight:600;color:#f8fafc;">${front.name}</span>
+          <button
+            type="button"
+            onclick="event.stopPropagation(); const menu = this.nextElementSibling; if (menu) { menu.style.display = menu.style.display === 'block' ? 'none' : 'block'; }"
+            style="margin-left:auto;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(255,255,255,0.08);border-radius:999px;background:rgba(255,255,255,0.06);color:#cbd5e1;cursor:pointer;"
+            aria-label="Opcoes"
+          >
+            &#8226;&#8226;&#8226;
+          </button>
+          <div style="display:none;position:absolute;right:0;bottom:36px;width:220px;padding:4px;background:rgba(2,6,23,0.98);border:1px solid rgba(255,255,255,0.1);border-radius:16px;box-shadow:0 18px 40px rgba(2,6,23,0.45);z-index:9999;">
+            <div style="position:relative;" onmouseenter="const sub = this.querySelector('[data-submenu]'); if (sub) sub.style.display = 'block';" onmouseleave="const sub = this.querySelector('[data-submenu]'); if (sub) sub.style.display = 'none';">
+              <button type="button" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;background:transparent;color:#f8fafc;border-radius:12px;cursor:pointer;text-align:left;">
+                <span style="font-size:14px;">↗</span>
+                <span>Mover para frente</span>
+                <span style="margin-left:auto;color:#94a3b8;">›</span>
+              </button>
+              <div data-submenu style="display:none;position:absolute;right:calc(100% + 8px);top:0;width:170px;padding:4px;background:rgba(2,6,23,0.98);border:1px solid rgba(255,255,255,0.1);border-radius:16px;box-shadow:0 18px 40px rgba(2,6,23,0.45);">
+                <button type="button" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;background:transparent;color:#f8fafc;border-radius:12px;cursor:pointer;text-align:left;">
+                  <span style="width:10px;height:10px;border-radius:999px;background:#0ea5e9;"></span>
+                  <span>Frente 05</span>
+                </button>
+                <button type="button" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;background:transparent;color:#f8fafc;border-radius:12px;cursor:pointer;text-align:left;">
+                  <span style="width:10px;height:10px;border-radius:999px;background:#ec4899;"></span>
+                  <span>Frente 02</span>
+                </button>
+                <button type="button" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;background:transparent;color:#f8fafc;border-radius:12px;cursor:pointer;text-align:left;">
+                  <span style="width:10px;height:10px;border-radius:999px;background:#06b6d4;"></span>
+                  <span>Frente 08</span>
+                </button>
+                <button type="button" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;background:transparent;color:#f8fafc;border-radius:12px;cursor:pointer;text-align:left;">
+                  <span style="width:10px;height:10px;border-radius:999px;background:#a855f7;"></span>
+                  <span>Frente 11</span>
+                </button>
+              </div>
+            </div>
+            <button type="button" style="width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;background:transparent;color:#f8fafc;border-radius:12px;cursor:pointer;text-align:left;">
+              <span style="font-size:14px;">↩</span>
+              <span>Retornar ao CCO</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -364,15 +403,19 @@ export function OperationsMap({
           border-radius: 22px !important;
           box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35) !important;
           padding: 0 !important;
-          overflow: hidden !important;
+          overflow: visible !important;
           backdrop-filter: blur(18px) !important;
         }
         .vehicle-auto-popup .leaflet-popup-content {
           margin: 14px !important;
+          overflow: visible !important;
         }
         .vehicle-auto-popup .leaflet-popup-tip {
           background: rgba(2, 6, 23, 0.92) !important;
           box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35) !important;
+        }
+        .vehicle-auto-popup .leaflet-popup {
+          overflow: visible !important;
         }
         .vehicle-auto-popup .leaflet-popup-close-button {
           color: #94a3b8 !important;
