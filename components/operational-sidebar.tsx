@@ -109,12 +109,13 @@ export function OperationalSidebar({
         ) : (
           <div className="space-y-4">
             {sortedFronts.map((front) => (
-              <FrontCard
-                key={front.id}
-                front={front}
-                selectedVehicleId={selectedVehicleId}
-                onSelectVehicle={onSelectVehicle}
-              />
+            <FrontCard
+              key={front.id}
+              front={front}
+              fronts={fronts}
+              selectedVehicleId={selectedVehicleId}
+              onSelectVehicle={onSelectVehicle}
+            />
             ))}
           </div>
         )}

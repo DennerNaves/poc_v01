@@ -9,11 +9,12 @@ import { VehicleGroup } from "./vehicle-group"
 
 interface FrontCardProps {
   front: Front
+  fronts: Front[]
   selectedVehicleId: string | null
   onSelectVehicle: (id: string) => void
 }
 
-export function FrontCard({ front, selectedVehicleId, onSelectVehicle }: FrontCardProps) {
+export function FrontCard({ front, fronts, selectedVehicleId, onSelectVehicle }: FrontCardProps) {
   const [isExpanded, setIsExpanded] = useState(front.status === "critica")
   const frontConfig = frontStatusConfig[front.status]
 
@@ -101,6 +102,7 @@ export function FrontCard({ front, selectedVehicleId, onSelectVehicle }: FrontCa
                 key={status}
                 status={status}
                 vehicles={vehiclesByStatus[status]}
+                fronts={fronts}
                 selectedVehicleId={selectedVehicleId}
                 onSelectVehicle={onSelectVehicle}
               />

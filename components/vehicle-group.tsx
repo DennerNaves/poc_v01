@@ -1,13 +1,14 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import type { Vehicle, VehicleStatus } from "@/lib/types"
+import type { Front, Vehicle, VehicleStatus } from "@/lib/types"
 import { statusConfig } from "@/lib/types"
 import { VehicleCard } from "./vehicle-card"
 
 interface VehicleGroupProps {
   status: VehicleStatus
   vehicles: Vehicle[]
+  fronts: Front[]
   selectedVehicleId: string | null
   onSelectVehicle: (id: string) => void
 }
@@ -15,6 +16,7 @@ interface VehicleGroupProps {
 export function VehicleGroup({
   status,
   vehicles,
+  fronts,
   selectedVehicleId,
   onSelectVehicle,
 }: VehicleGroupProps) {
@@ -36,6 +38,7 @@ export function VehicleGroup({
           <VehicleCard
             key={vehicle.id}
             vehicle={vehicle}
+            fronts={fronts}
             isSelected={selectedVehicleId === vehicle.id}
             onSelect={onSelectVehicle}
           />

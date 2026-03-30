@@ -1,15 +1,15 @@
-export type AlertType = "atencao" | "critico"
+export type AlertType = "atencao" | "critico";
 
 export interface OperationalAlert {
-  id: string
-  type: AlertType
-  title: string
-  description: string
-  location?: string
-  vehicleId?: string
-  frontId?: string
-  timestamp: string
-  canRelease?: boolean
+  id: string;
+  type: AlertType;
+  title: string;
+  description: string;
+  location?: string;
+  vehicleId?: string;
+  frontId?: string;
+  timestamp: string;
+  canRelease?: boolean;
 }
 
 export type VehicleStatus =
@@ -17,34 +17,40 @@ export type VehicleStatus =
   | "em-trabalho"
   | "ocioso-fila"
   | "transito-vazio"
-  | "fora-operacao"
+  | "fora-operacao";
 
-export type FrontStatus = "critica" | "atencao" | "estavel"
+export type FrontStatus = "critica" | "atencao" | "estavel";
 
 export interface Vehicle {
-  id: string
-  identifier: string
-  driverName: string
-  capacity: number
-  status: VehicleStatus
-  type: "caminhao" | "trator"
-  coordinates: [number, number] // [lat, lng]
-  speed?: number
-  lastUpdate?: string
+  id: string;
+  identifier: string;
+  driverName: string;
+  capacity: number;
+  status: VehicleStatus;
+  type: "caminhao" | "trator";
+  coordinates: [number, number]; // [lat, lng]
+  speed?: number;
+  lastUpdate?: string;
 }
 
 export interface Front {
-  id: string
-  name: string
-  status: FrontStatus
-  vehicles: Vehicle[]
-  areaColor: string
-  areaCoordinates: [number, number][] // polygon coordinates
+  id: string;
+  name: string;
+  status: FrontStatus;
+  vehicles: Vehicle[];
+  areaColor: string;
+  areaCoordinates: [number, number][]; // polygon coordinates
 }
 
 export const statusConfig: Record<
   VehicleStatus,
-  { label: string; color: string; bgColor: string; borderColor: string; order: number }
+  {
+    label: string;
+    color: string;
+    bgColor: string;
+    borderColor: string;
+    order: number;
+  }
 > = {
   "carregado-transito": {
     label: "Carregados em trânsito",
@@ -68,7 +74,7 @@ export const statusConfig: Record<
     order: 3,
   },
   "transito-vazio": {
-    label: "Em trânsito vazios",
+    label: "Em trânsito vazio",
     color: "text-violet-700",
     bgColor: "bg-violet-50",
     borderColor: "border-violet-500",
@@ -81,7 +87,7 @@ export const statusConfig: Record<
     borderColor: "border-red-500",
     order: 5,
   },
-}
+};
 
 export const frontStatusConfig: Record<
   FrontStatus,
@@ -105,4 +111,4 @@ export const frontStatusConfig: Record<
     bgColor: "bg-emerald-100",
     dotColor: "bg-emerald-500",
   },
-}
+};
