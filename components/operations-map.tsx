@@ -84,7 +84,6 @@ function createPopupContent(vehicle: Vehicle, front: Front): string {
         <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:12px;align-items:center;"><span style="color:#94a3b8;">Atualizacao</span><span style="font-weight:600;color:#f8fafc;">${vehicle.lastUpdate}</span></div>
         <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px;">
           <div style="width:12px;height:12px;border-radius:4px;background:${front.areaColor};box-shadow:0 0 0 3px rgba(255,255,255,0.04);"></div>
-          <span style="color:#94a3b8;">Frente</span>
           <span style="font-weight:600;color:#f8fafc;">${front.name}</span>
         </div>
       </div>

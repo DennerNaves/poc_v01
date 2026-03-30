@@ -65,7 +65,7 @@ export function AlertsPanel({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="alerts-scroll flex-1 overflow-y-auto p-4">
           <div className="space-y-3">
             {sortedAlerts.map((alert) => (
               <AlertCard
@@ -80,9 +80,6 @@ export function AlertsPanel({
 
         <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.03] p-4">
           <span className="text-sm text-muted-foreground">Total: {alerts.length} alertas</span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-primary text-sm font-bold text-primary-foreground">
-            {alerts.length}
-          </div>
         </div>
       </div>
     </div>
