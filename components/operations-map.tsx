@@ -5,7 +5,7 @@ import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import type { Front, Vehicle } from "@/lib/types"
 import { statusConfig } from "@/lib/types"
-import { Truck, Tractor, X, Clock, Gauge, User, Package, Plus, Minus, PanelLeftClose, PanelLeftOpen } from "lucide-react"
+import { Plus, Minus, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 
 const statusHexColors: Record<string, string> = {
   "carregado-transito": "#10b981",
@@ -56,25 +56,37 @@ function createVehicleIcon(vehicle: Vehicle, isSelected: boolean): L.DivIcon {
 function createPopupContent(vehicle: Vehicle, front: Front): string {
   const color = statusHexColors[vehicle.status]
   return `
-    <div style="min-width: 240px; font-family: system-ui, -apple-system, sans-serif;">
-      <div style="display:flex;align-items:center;gap:12px;padding:12px;background:${color}15;border-bottom:1px solid ${color}30;margin:-14px -14px 12px -14px;">
-        <div style="width:42px;height:42px;background:${color};border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px ${color}40;">
+    <div style="min-width:260px;font-family:system-ui,-apple-system,sans-serif;color:#e2e8f0;">
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 14px 12px 14px;background:linear-gradient(135deg, ${color}20 0%, rgba(15,23,42,0.94) 100%);border-bottom:1px solid rgba(255,255,255,0.08);margin:-14px -14px 12px -14px;">
+        <div style="width:44px;height:44px;background:${color};border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px ${color}35;">
           ${vehicle.type === "caminhao"
             ? `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-2"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`
             : `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h9l1 7"/><path d="M4 11V4"/><path d="M8 10V4"/><path d="M18 5c-.6 0-1 .4-1 1v5.6"/><path d="m10 11 11 .9c.6 0 .9.5.8 1.1l-.8 5h-1"/><circle cx="7" cy="15" r=".5"/><circle cx="7" cy="15" r="5"/><path d="M16 18h-5"/><circle cx="18" cy="18" r="2"/></svg>`
           }
         </div>
         <div>
-          <div style="font-weight:700;font-size:16px;color:#1a1a1a;">${vehicle.identifier}</div>
-          <span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:${color}25;color:${color};display:inline-block;margin-top:2px;">${statusConfig[vehicle.status].label}</span>
+          <div style="font-weight:700;font-size:18px;letter-spacing:-0.03em;color:#f8fafc;">${vehicle.identifier}</div>
+          <span style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:${color}24;color:${color};display:inline-block;margin-top:4px;">${statusConfig[vehicle.status].label}</span>
         </div>
+        <button
+          type="button"
+          onclick="this.closest('.leaflet-popup')?.querySelector('.leaflet-popup-close-button')?.click()"
+          style="margin-left:auto;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:none;border-radius:999px;background:rgba(255,255,255,0.06);color:#cbd5e1;cursor:pointer;"
+          aria-label="Fechar"
+        >
+          &#10005;
+        </button>
       </div>
-      <div style="padding:0 6px;font-size:13px;color:#444;">
-        <div style="display:flex;gap:10px;margin-bottom:10px;"><span style="color:#888;min-width:85px;">Motorista:</span><span style="font-weight:600;color:#222;">${vehicle.driverName}</span></div>
-        <div style="display:flex;gap:10px;margin-bottom:10px;"><span style="color:#888;min-width:85px;">Capacidade:</span><span style="font-weight:600;color:#222;">${vehicle.capacity > 0 ? `${vehicle.capacity} ton` : "N/A"}</span></div>
-        <div style="display:flex;gap:10px;margin-bottom:10px;"><span style="color:#888;min-width:85px;">Velocidade:</span><span style="font-weight:600;color:#222;">${vehicle.speed} km/h</span></div>
-        <div style="display:flex;gap:10px;margin-bottom:10px;"><span style="color:#888;min-width:85px;">Atualizacao:</span><span style="font-weight:600;color:#222;">${vehicle.lastUpdate}</span></div>
-        <div style="padding-top:10px;border-top:1px solid #e5e5e5;display:flex;align-items:center;gap:8px;"><div style="width:12px;height:12px;border-radius:3px;background:${front.areaColor};"></div><span style="color:#888;">Frente:</span><span style="font-weight:600;color:#222;">${front.name}</span></div>
+      <div style="padding:2px 4px 2px 4px;font-size:13px;">
+        <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:10px;align-items:center;"><span style="color:#94a3b8;">Motorista</span><span style="font-weight:600;color:#f8fafc;">${vehicle.driverName}</span></div>
+        <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:10px;align-items:center;"><span style="color:#94a3b8;">Capacidade</span><span style="font-weight:600;color:#f8fafc;">${vehicle.capacity > 0 ? `${vehicle.capacity} ton` : "N/A"}</span></div>
+        <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:10px;align-items:center;"><span style="color:#94a3b8;">Velocidade</span><span style="font-weight:600;color:#f8fafc;">${vehicle.speed} km/h</span></div>
+        <div style="display:grid;grid-template-columns:92px 1fr;gap:10px;margin-bottom:12px;align-items:center;"><span style="color:#94a3b8;">Atualizacao</span><span style="font-weight:600;color:#f8fafc;">${vehicle.lastUpdate}</span></div>
+        <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px;">
+          <div style="width:12px;height:12px;border-radius:4px;background:${front.areaColor};box-shadow:0 0 0 3px rgba(255,255,255,0.04);"></div>
+          <span style="color:#94a3b8;">Frente</span>
+          <span style="font-weight:600;color:#f8fafc;">${front.name}</span>
+        </div>
       </div>
     </div>
   `
@@ -93,10 +105,7 @@ export function OperationsMap({
   const polygonsRef = useRef<L.Polygon[]>([])
   const labelsRef = useRef<L.Marker[]>([])
   const [isMapReady, setIsMapReady] = useState(false)
-  const [popupVehicle, setPopupVehicle] = useState<{ vehicle: Vehicle; front: Front } | null>(null)
   const [isLegendCollapsed, setIsLegendCollapsed] = useState(false)
-
-  const autoOpenPopupIds = ["v1", "v5"]
 
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return
@@ -107,9 +116,15 @@ export function OperationsMap({
       zoomControl: false,
     })
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
-    }).addTo(map)
+      crossOrigin: true,
+      maxZoom: 19,
+      updateWhenIdle: false,
+      keepBuffer: 2,
+    })
+
+    tileLayer.addTo(map)
 
     mapRef.current = map
     setIsMapReady(true)
@@ -118,7 +133,13 @@ export function OperationsMap({
       map.invalidateSize()
     })
 
+    const resizeObserver = new ResizeObserver(() => {
+      map.invalidateSize(false)
+    })
+    resizeObserver.observe(mapContainerRef.current)
+
     return () => {
+      resizeObserver.disconnect()
       map.remove()
       mapRef.current = null
       setIsMapReady(false)
@@ -178,27 +199,31 @@ export function OperationsMap({
           zIndexOffset: isSelected ? 1000 : 0,
         }).addTo(map)
 
+        const popup = L.popup({
+          closeOnClick: false,
+          autoClose: false,
+          closeButton: true,
+          className: "vehicle-auto-popup",
+          offset: [0, -20],
+        }).setContent(createPopupContent(vehicle, front))
+
+        marker.bindPopup(popup)
+
         marker.on("click", () => {
           onSelectVehicle(vehicle.id)
-          setPopupVehicle({ vehicle, front })
+          marker.openPopup()
         })
 
-        if (autoOpenPopupIds.includes(vehicle.id)) {
-          const popup = L.popup({
-            closeOnClick: false,
-            autoClose: false,
-            closeButton: true,
-            className: "vehicle-auto-popup",
-            offset: [0, -20],
-          }).setContent(createPopupContent(vehicle, front))
-
-          marker.bindPopup(popup).openPopup()
-        }
+        marker.on("popupclose", () => {
+          if (selectedVehicleId === vehicle.id) {
+            onSelectVehicle(null)
+          }
+        })
 
         markersRef.current.set(vehicle.id, marker)
       })
     })
-  }, [fronts, isMapReady, selectedVehicleId, onSelectVehicle])
+  }, [fronts, isMapReady, onSelectVehicle])
 
   useEffect(() => {
     if (!mapRef.current || !selectedVehicleId || !isMapReady) return
@@ -210,15 +235,8 @@ export function OperationsMap({
       animate: true,
       duration: 0.5,
     })
-
-    const front = fronts.find((f) => f.vehicles.some((v) => v.id === selectedVehicleId))
-    if (front) setPopupVehicle({ vehicle, front })
+    markersRef.current.get(selectedVehicleId)?.openPopup()
   }, [selectedVehicleId, fronts, isMapReady])
-
-  const closePopup = () => {
-    setPopupVehicle(null)
-    onSelectVehicle(null)
-  }
 
   const handleZoomIn = () => {
     mapRef.current?.zoomIn()
@@ -309,57 +327,6 @@ export function OperationsMap({
         )}
       </div>
 
-      {popupVehicle && (
-        <div className="absolute right-5 top-24 z-[1000] w-80 overflow-hidden rounded-[24px] border border-white/10 bg-slate-950/85 shadow-[0_28px_60px_rgba(2,6,23,0.5)] backdrop-blur-xl">
-          <div className="flex items-center justify-between px-4 py-4" style={{ backgroundColor: statusHexColors[popupVehicle.vehicle.status] + "20" }}>
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl" style={{ backgroundColor: statusHexColors[popupVehicle.vehicle.status] }}>
-                {popupVehicle.vehicle.type === "caminhao" ? <Truck className="h-5 w-5 text-white" /> : <Tractor className="h-5 w-5 text-white" />}
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white">{popupVehicle.vehicle.identifier}</h3>
-                <span className="rounded-full px-2 py-0.5 text-xs font-medium" style={{ backgroundColor: statusHexColors[popupVehicle.vehicle.status] + "30", color: statusHexColors[popupVehicle.vehicle.status] }}>
-                  {statusConfig[popupVehicle.vehicle.status].label}
-                </span>
-              </div>
-            </div>
-            <button onClick={closePopup} className="rounded-full p-1.5 transition-colors hover:bg-white/10">
-              <X className="h-4 w-4 text-muted-foreground" />
-            </button>
-          </div>
-
-          <div className="space-y-3 p-4">
-            <div className="flex items-center gap-3 text-sm">
-              <User className="h-4 w-4 text-muted-foreground" />
-              <span className="text-muted-foreground">Motorista:</span>
-              <span className="font-medium text-white">{popupVehicle.vehicle.driverName}</span>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <Package className="h-4 w-4 text-muted-foreground" />
-              <span className="text-muted-foreground">Capacidade:</span>
-              <span className="font-medium text-white">{popupVehicle.vehicle.capacity > 0 ? `${popupVehicle.vehicle.capacity} ton` : "N/A"}</span>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <Gauge className="h-4 w-4 text-muted-foreground" />
-              <span className="text-muted-foreground">Velocidade:</span>
-              <span className="font-medium text-white">{popupVehicle.vehicle.speed} km/h</span>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <Clock className="h-4 w-4 text-muted-foreground" />
-              <span className="text-muted-foreground">Ultima atualizacao:</span>
-              <span className="font-medium text-white">{popupVehicle.vehicle.lastUpdate}</span>
-            </div>
-            <div className="border-t border-white/10 pt-2">
-              <div className="flex items-center gap-2 text-sm">
-                <div className="h-3 w-3 rounded-full" style={{ backgroundColor: popupVehicle.front.areaColor }} />
-                <span className="text-muted-foreground">Frente:</span>
-                <span className="font-medium text-white">{popupVehicle.front.name}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       <style jsx global>{`
         .custom-vehicle-marker {
           background: transparent !important;
@@ -372,27 +339,55 @@ export function OperationsMap({
         .leaflet-container {
           background: #dbe7ef !important;
         }
+        .leaflet-popup-pane {
+          z-index: 900 !important;
+        }
+        .leaflet-popup {
+          z-index: 950 !important;
+        }
+        .leaflet-tile-pane {
+          opacity: 1 !important;
+          visibility: visible !important;
+        }
+        .leaflet-tile {
+          opacity: 1 !important;
+          visibility: visible !important;
+          filter: none !important;
+          image-rendering: auto !important;
+          mix-blend-mode: normal !important;
+        }
+        .leaflet-tile-loaded {
+          opacity: 1 !important;
+        }
         .vehicle-auto-popup .leaflet-popup-content-wrapper {
-          border-radius: 12px !important;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+          background: rgba(2, 6, 23, 0.92) !important;
+          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          border-radius: 22px !important;
+          box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35) !important;
           padding: 0 !important;
           overflow: hidden !important;
+          backdrop-filter: blur(18px) !important;
         }
         .vehicle-auto-popup .leaflet-popup-content {
           margin: 14px !important;
         }
         .vehicle-auto-popup .leaflet-popup-tip {
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+          background: rgba(2, 6, 23, 0.92) !important;
+          box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35) !important;
         }
         .vehicle-auto-popup .leaflet-popup-close-button {
-          color: #666 !important;
-          font-size: 22px !important;
+          color: #94a3b8 !important;
+          font-size: 20px !important;
           padding: 10px !important;
           top: 2px !important;
           right: 2px !important;
+          display: none !important;
         }
         .vehicle-auto-popup .leaflet-popup-close-button:hover {
-          color: #333 !important;
+          color: white !important;
+        }
+        .vehicle-auto-popup .leaflet-popup-tip-container {
+          margin-top: -1px !important;
         }
       `}</style>
     </div>
