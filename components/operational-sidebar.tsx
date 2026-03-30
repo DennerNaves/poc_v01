@@ -41,7 +41,7 @@ export function OperationalSidebar({
   return (
     <aside
       className={cn(
-        "flex h-full shrink-0 flex-col overflow-hidden rounded-[28px] border border-white/10 bg-sidebar/82 shadow-[0_24px_80px_rgba(2,6,23,0.42)] backdrop-blur-xl transition-[width] duration-300",
+        "flex max-h-[calc(100vh-2rem)] shrink-0 flex-col overflow-hidden rounded-[28px] border border-white/10 bg-sidebar/82 shadow-[0_24px_80px_rgba(2,6,23,0.42)] backdrop-blur-xl transition-[width] duration-300",
         isCollapsed ? "w-[88px]" : "w-[340px]",
         className
       )}

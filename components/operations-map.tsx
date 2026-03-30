@@ -5,7 +5,7 @@ import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import type { Front, Vehicle } from "@/lib/types"
 import { statusConfig } from "@/lib/types"
-import { Truck, Tractor, X, Clock, Gauge, User, Package, Plus, Minus } from "lucide-react"
+import { Truck, Tractor, X, Clock, Gauge, User, Package, Plus, Minus, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 
 const statusHexColors: Record<string, string> = {
   "carregado-transito": "#10b981",
@@ -94,6 +94,7 @@ export function OperationsMap({
   const labelsRef = useRef<L.Marker[]>([])
   const [isMapReady, setIsMapReady] = useState(false)
   const [popupVehicle, setPopupVehicle] = useState<{ vehicle: Vehicle; front: Front } | null>(null)
+  const [isLegendCollapsed, setIsLegendCollapsed] = useState(false)
 
   const autoOpenPopupIds = ["v1", "v5"]
 
@@ -252,6 +253,60 @@ export function OperationsMap({
         >
           <Minus className="h-5 w-5" />
         </button>
+      </div>
+
+      <div
+        className="absolute bottom-6 z-[1000] overflow-hidden rounded-[24px] border border-white/10 bg-slate-950/84 shadow-[0_18px_40px_rgba(15,23,42,0.38)] backdrop-blur-xl transition-[left,width] duration-300"
+        style={{ left: `${Math.max(leftOverlayWidth + 24, 24)}px` }}
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+          {!isLegendCollapsed && (
+            <div>
+              <h4 className="text-sm font-semibold text-white">Legenda</h4>
+              <p className="text-xs text-slate-300">Status dos veiculos e areas das frentes</p>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => setIsLegendCollapsed((prev) => !prev)}
+            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10"
+            aria-label={isLegendCollapsed ? "Expandir legenda" : "Recolher legenda"}
+          >
+            {isLegendCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+          </button>
+        </div>
+
+        {!isLegendCollapsed && (
+          <div className="w-[280px] space-y-4 p-4">
+            <div>
+              <h5 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-200">
+                Status dos veiculos
+              </h5>
+              <div className="space-y-2.5">
+                {Object.entries(statusConfig).map(([key, config]) => (
+                  <div key={key} className="flex items-center gap-3 text-sm">
+                    <div className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: statusHexColors[key] }} />
+                    <span className="text-slate-300">{config.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-white/10 pt-4">
+              <h5 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-200">
+                Areas das frentes
+              </h5>
+              <div className="space-y-2.5">
+                {fronts.map((front) => (
+                  <div key={front.id} className="flex items-center gap-3 text-sm">
+                    <div className="h-3.5 w-3.5 rounded-md" style={{ backgroundColor: front.areaColor }} />
+                    <span className="text-slate-300">{front.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {popupVehicle && (

@@ -53,7 +53,7 @@ export default function Page() {
           onSelectVehicle={setSelectedVehicleId}
           isCollapsed={isLeftSidebarCollapsed}
           onToggleCollapse={() => setIsLeftSidebarCollapsed((prev) => !prev)}
-          className="pointer-events-auto absolute left-4 top-4 bottom-4"
+          className="pointer-events-auto absolute left-4 top-4"
         />
 
         <AlertsPanel
